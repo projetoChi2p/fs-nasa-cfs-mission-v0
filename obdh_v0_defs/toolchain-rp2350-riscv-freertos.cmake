@@ -108,8 +108,8 @@ GET_FILENAME_COMPONENT(PSP_SOURCE_DIR      "${TOP_PROJECT_DIR}/psp"         REAL
 GET_FILENAME_COMPONENT(CFE_SOURCE_DIR      "${TOP_PROJECT_DIR}/cfe"         REALPATH )
 
 
-set(OSAL_FREERTOS_INC_DIR          "${THIRDPARTY_DIR}/freertos-v10.5.1-gcc-riscv/include")
-set(OSAL_FREERTOS_SRC_DIR          "${THIRDPARTY_DIR}/freertos-v10.5.1-gcc-riscv")
+set(OSAL_FREERTOS_INC_DIR          "${THIRDPARTY_DIR}/freertos-v11.3.0-gcc-smp-riscv/include")
+set(OSAL_FREERTOS_SRC_DIR          "${THIRDPARTY_DIR}/freertos-v11.3.0-gcc-smp-riscv")
 
 if(OSAL_RAMDISK_FILESYSTEM_IS_MFS)
     set(OSAL_XILINX_MFS_SRC_DIR        "${THIRDPARTY_DIR}/xilinx-xilmfs-v2.3+")
@@ -230,12 +230,11 @@ include_directories(${PSP_SOURCE_DIR}/fsw/shared-freertos/inc)
 include_directories(${OSAL_SOURCE_DIR}/src/bsp/shared-freertos/src)
 include_directories(${OSAL_SOURCE_DIR}/src/bsp/shared-freertos/vendor)
 include_directories(${OSAL_SOURCE_DIR}/src/bsp/${OSAL_SYSTEM_BSPTYPE}/vendor)
-
 # FreeRTOS
 include_directories(
     ${OSAL_FREERTOS_INC_DIR}
     ${OSAL_FREERTOS_SRC_DIR}/include
-    ${OSAL_FREERTOS_SRC_DIR}/portable/GCC/RISC-V
+    ${OSAL_FREERTOS_SRC_DIR}/portable/ThirdParty/GCC/RP2350_RISC-V
 )
 
 # FreeRTOS BSP vendored code

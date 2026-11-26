@@ -1,0 +1,39 @@
+/**
+ * @file
+ *
+ * obdh_v0 mission override of cFE's default_cfe_evs_internal_cfg_values.h
+ * (platform/internal settings of the EVS module).
+ *
+ * Replaces the corresponding values from the old single-file
+ * cpu1_platform_cfg.h (pre-Draco layout).
+ *
+ * Every setting listed in cfe/modules/evs/fsw/inc/cfe_evs_internal_cfg.h must be mapped here,
+ * because CFE_PLATFORM_EVS_CFGVAL(x) pastes the setting name onto the prefix below.
+ * Settings this mission did not change map to cFE's DEFAULT_ value.
+ */
+#ifndef OBDH_V0_CFE_EVS_INTERNAL_CFG_VALUES_H
+#define OBDH_V0_CFE_EVS_INTERNAL_CFG_VALUES_H
+
+#ifndef MAX_CONSTANT
+#define MAX_CONSTANT(a, b) ((a) > (b) ? (a) : (b))
+#endif
+
+#define CFE_PLATFORM_EVS_CFGVAL(x) OBDH_V0_CFE_PLATFORM_EVS_##x
+
+/* ---- Values changed for obdh_v0 ---- */
+#define OBDH_V0_CFE_PLATFORM_EVS_START_TASK_STACK_SIZE    MAX_CONSTANT(2 * 1024, CFE_PLATFORM_ES_DEFAULT_STACK_SIZE) /* cFE default: CFE_PLATFORM_ES_DEFAULT_STACK_SIZE */
+
+/* ---- Unchanged: cFE defaults ---- */
+#define OBDH_V0_CFE_PLATFORM_EVS_START_TASK_PRIORITY      DEFAULT_CFE_PLATFORM_EVS_START_TASK_PRIORITY
+#define OBDH_V0_CFE_PLATFORM_EVS_MAX_EVENT_FILTERS        DEFAULT_CFE_PLATFORM_EVS_MAX_EVENT_FILTERS
+#define OBDH_V0_CFE_PLATFORM_EVS_MAX_APP_EVENT_BURST      DEFAULT_CFE_PLATFORM_EVS_MAX_APP_EVENT_BURST
+#define OBDH_V0_CFE_PLATFORM_EVS_APP_EVENTS_PER_SEC       DEFAULT_CFE_PLATFORM_EVS_APP_EVENTS_PER_SEC
+#define OBDH_V0_CFE_PLATFORM_EVS_DEFAULT_LOG_FILE         DEFAULT_CFE_PLATFORM_EVS_DEFAULT_LOG_FILE
+#define OBDH_V0_CFE_PLATFORM_EVS_LOG_MAX                  DEFAULT_CFE_PLATFORM_EVS_LOG_MAX
+#define OBDH_V0_CFE_PLATFORM_EVS_DEFAULT_APP_DATA_FILE    DEFAULT_CFE_PLATFORM_EVS_DEFAULT_APP_DATA_FILE
+#define OBDH_V0_CFE_PLATFORM_EVS_PORT_DEFAULT             DEFAULT_CFE_PLATFORM_EVS_PORT_DEFAULT
+#define OBDH_V0_CFE_PLATFORM_EVS_DEFAULT_TYPE_FLAG        DEFAULT_CFE_PLATFORM_EVS_DEFAULT_TYPE_FLAG
+#define OBDH_V0_CFE_PLATFORM_EVS_DEFAULT_LOG_MODE         DEFAULT_CFE_PLATFORM_EVS_DEFAULT_LOG_MODE
+#define OBDH_V0_CFE_PLATFORM_EVS_DEFAULT_MSG_FORMAT_MODE  DEFAULT_CFE_PLATFORM_EVS_DEFAULT_MSG_FORMAT_MODE
+
+#endif /* OBDH_V0_CFE_EVS_INTERNAL_CFG_VALUES_H */

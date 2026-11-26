@@ -1,0 +1,46 @@
+/**
+ * @file
+ *
+ * obdh_v0 mission override of cFE's default_cfe_tbl_internal_cfg_values.h
+ * (platform/internal settings of the TBL module).
+ *
+ * Replaces the corresponding values from the old single-file
+ * cpu1_platform_cfg.h (pre-Draco layout).
+ *
+ * Every setting listed in cfe/modules/tbl/fsw/inc/cfe_tbl_internal_cfg.h must be mapped here,
+ * because CFE_PLATFORM_TBL_CFGVAL(x) pastes the setting name onto the prefix below.
+ * Settings this mission did not change map to cFE's DEFAULT_ value.
+ */
+#ifndef OBDH_V0_CFE_TBL_INTERNAL_CFG_VALUES_H
+#define OBDH_V0_CFE_TBL_INTERNAL_CFG_VALUES_H
+
+#ifndef MAX_CONSTANT
+#define MAX_CONSTANT(a, b) ((a) > (b) ? (a) : (b))
+#endif
+
+#define CFE_PLATFORM_TBL_CFGVAL(x) OBDH_V0_CFE_PLATFORM_TBL_##x
+
+/* ---- Values changed for obdh_v0 ---- */
+#define OBDH_V0_CFE_PLATFORM_TBL_START_TASK_STACK_SIZE   MAX_CONSTANT(2 * 1024, CFE_PLATFORM_ES_DEFAULT_STACK_SIZE) /* cFE default: CFE_PLATFORM_ES_DEFAULT_STACK_SIZE */
+#define OBDH_V0_CFE_PLATFORM_TBL_BUF_MEMORY_BYTES        (64 * 1024) /* cFE default: 524288 */
+#define OBDH_V0_CFE_PLATFORM_TBL_MAX_DBL_TABLE_SIZE      (5 * 1024) /* cFE default: 16384 */
+#define OBDH_V0_CFE_PLATFORM_TBL_MAX_SNGL_TABLE_SIZE     (5 * 1024) /* cFE default: 16384 */
+#define OBDH_V0_CFE_PLATFORM_TBL_MAX_NUM_TABLES          8 /* cFE default: 128 */
+#define OBDH_V0_CFE_PLATFORM_TBL_MAX_CRITICAL_TABLES     8 /* cFE default: 32 */
+#define OBDH_V0_CFE_PLATFORM_TBL_MAX_NUM_HANDLES         32 /* cFE default: 256 */
+
+/* ---- Unchanged: cFE defaults ---- */
+#define OBDH_V0_CFE_PLATFORM_TBL_START_TASK_PRIORITY     DEFAULT_CFE_PLATFORM_TBL_START_TASK_PRIORITY
+#define OBDH_V0_CFE_PLATFORM_TBL_MAX_SIMULTANEOUS_LOADS  DEFAULT_CFE_PLATFORM_TBL_MAX_SIMULTANEOUS_LOADS
+#define OBDH_V0_CFE_PLATFORM_TBL_MAX_NUM_VALIDATIONS     DEFAULT_CFE_PLATFORM_TBL_MAX_NUM_VALIDATIONS
+#define OBDH_V0_CFE_PLATFORM_TBL_DEFAULT_REG_DUMP_FILE   DEFAULT_CFE_PLATFORM_TBL_DEFAULT_REG_DUMP_FILE
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_SCID_COUNT        DEFAULT_CFE_PLATFORM_TBL_VALID_SCID_COUNT
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_SCID_1            DEFAULT_CFE_PLATFORM_TBL_VALID_SCID_1
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_SCID_2            DEFAULT_CFE_PLATFORM_TBL_VALID_SCID_2
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_PRID_COUNT        DEFAULT_CFE_PLATFORM_TBL_VALID_PRID_COUNT
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_PRID_1            DEFAULT_CFE_PLATFORM_TBL_VALID_PRID_1
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_PRID_2            DEFAULT_CFE_PLATFORM_TBL_VALID_PRID_2
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_PRID_3            DEFAULT_CFE_PLATFORM_TBL_VALID_PRID_3
+#define OBDH_V0_CFE_PLATFORM_TBL_VALID_PRID_4            DEFAULT_CFE_PLATFORM_TBL_VALID_PRID_4
+
+#endif /* OBDH_V0_CFE_TBL_INTERNAL_CFG_VALUES_H */

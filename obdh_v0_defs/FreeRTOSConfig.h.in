@@ -177,6 +177,16 @@ extern uint32_t SystemCoreClock;
 
 #define TimebaseClock 1000000UL
 
+#define configNUMBER_OF_CORES            2
+
+#if configNUMBER_OF_CORES > 1
+  #define configUSE_CORE_AFFINITY          1
+  #define configRUN_MULTIPLE_PRIORITIES    1
+  #define configUSE_TASK_PREEMPTION_DISABLE 0
+  #define configUSE_PASSIVE_IDLE_HOOK      0
+#endif
+
+
 #define configMTIME_BASE_ADDRESS      ( 0xD0000000UL + 0x1B0UL )
 #define configMTIMECMP_BASE_ADDRESS   ( 0xD0000000UL + 0x1B8UL )
 
@@ -264,8 +274,11 @@ extern uint32_t SystemCoreClock;
 
 
 // debugging
+/* C declarations are hidden from assembly: the RISC-V port's portASM.S includes this file. */
+#ifndef __ASSEMBLER__
 extern void vAssertCalled( const char * const pcFileName,
                            unsigned long ulLine );
+#endif
 
 /* It is a good idea to define configASSERT() while developing.  configASSERT()
  * uses the same semantics as the standard C assert() macro.  Don't define
@@ -279,17 +292,21 @@ extern void vAssertCalled( const char * const pcFileName,
 
 #if defined(FREERTOS_TRACE_ENABLED)
   #define configUSE_APPLICATION_TASK_TAG 1
+#ifndef __ASSEMBLER__
   void extern HLP_vPrintChar(char, char);
+#endif
   #define traceTASK_SWITCHED_IN()   HLP_vPrintChar((char) xTaskGetApplicationTaskTagFromISR(xTaskGetCurrentTaskHandle()),0)
   #define traceTASK_SWITCHED_OUT()  HLP_vPrintChar((char) (xTaskGetApplicationTaskTagFromISR(xTaskGetCurrentTaskHandle())),32)
 #endif
 
 
+#ifndef __ASSEMBLER__
 #include <stdint.h>
 /* FBV 2025-12-31 configRUN_TIME_COUNTER_TYPE defaults to uint32_t */
 void HLP_vSystemConfigPerfCounter( void );
-#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS()          HLP_vSystemConfigPerfCounter()
 uint32_t HLP_ulSystemGetPerfCounter( void );
+#endif
+#define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS()          HLP_vSystemConfigPerfCounter()
 #define portGET_RUN_TIME_COUNTER_VALUE()                  HLP_ulSystemGetPerfCounter()
 
 
@@ -320,7 +337,12 @@ uint32_t HLP_ulSystemGetPerfCounter( void );
  * explictly allocated ISR stack via configISR_STACK_SIZE_WORDS.
  */
 
+#ifdef RP2350_RISCV
+/* The RP2350 SMP port has no single ISR stack symbol to check, so level 3 is not available. */
+#define configCHECK_FOR_STACK_OVERFLOW                  2
+#else
 #define configCHECK_FOR_STACK_OVERFLOW                  3
+#endif
 
 // hooks
 #define configUSE_DAEMON_TASK_STARTUP_HOOK              0

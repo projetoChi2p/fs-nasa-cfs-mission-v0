@@ -179,8 +179,8 @@ set(OSAL_SYSTEM_BSPTYPE     "noelv-freertos")
 set(OSAL_SYSTEM_OSTYPE      "freertos")
 
 #set(LINKER_SCRIPT "${OSAL_SOURCE_DIR}/src/bsp/${OSAL_SYSTEM_BSPTYPE}/scripts/link_ram_ddr.ld")
-set(LINKER_SCRIPT "${OSAL_SOURCE_DIR}/src/bsp/${OSAL_SYSTEM_BSPTYPE}/scripts/link_xip_ddr.ld")
-#set(LINKER_SCRIPT "${OSAL_SOURCE_DIR}/src/bsp/${OSAL_SYSTEM_BSPTYPE}/scripts/link_ddr_ddr.ld")
+# set(LINKER_SCRIPT "${OSAL_SOURCE_DIR}/src/bsp/${OSAL_SYSTEM_BSPTYPE}/scripts/link_xip_ddr.ld")
+set(LINKER_SCRIPT "${OSAL_SOURCE_DIR}/src/bsp/${OSAL_SYSTEM_BSPTYPE}/scripts/link_ddr_ddr.ld")
 
 # CMake default are:
 # - Release: -O3

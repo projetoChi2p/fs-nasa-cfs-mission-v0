@@ -1,7 +1,7 @@
 CFE_LIB,      bench_lib,    BENCH_LIB_Init,     BENCH_LIB,     0,     0,  0x0, 0;
-CFE_APP,      mxm_app,      MXM_APP_Main,       MXM_APP,      50,  3072,  0x0, 0;
-CFE_APP,      huff_app,     HUFF_APP_Main,      HUFF_APP,     50,  3072,  0x0, 0;
-CFE_APP,      to_app,       TO_CON_AppMain,     TO_CON_APP,   70,  3072,  0x0, 0;
+CFE_APP,      mxm_app,      MXM_APP_Main,       MXM_APP,      50,  4096,  0x0, 0;
+CFE_APP,      huff_app,     HUFF_APP_Main,      HUFF_APP,     50,  4096,  0x0, 0;
+CFE_APP,      to_app,       TO_CON_AppMain,     TO_CON_APP,   70,  4096,  0x0, 0;
 CFE_APP,      sch_lab,      SCH_LAB_AppMain,    SCH_LAB_APP,  80,  2048,  0x0, 0;
 !
 ! MXM and HUFF bench in 64 bits RISC-V would require a bit more stack to 

@@ -59,7 +59,7 @@ find_program(CMAKE_C_COMPILER
   NAMES ${GCCPREFIX}gcc
   HINTS
     # "$ENV{HOME}/Microchip/SoftConsole-v2022.2-RISC-V-747/riscv-unknown-elf-gcc/bin/"
-    # "/opt/Microchip/SoftConsole-v2022.2-RISC-V-747/riscv-unknown-elf-gcc/bin/"
+    "/opt/Microchip/SoftConsole-v2022.2-RISC-V-747/riscv-unknown-elf-gcc/bin/"
     "/opt/riscv-gnu-toolchain-12.2.0-2023.07.07-rv64imac_zicsr_zifencei/bin/"
     # GCC 15 does not declare CSR alias for mtval as mbadaddr
   DOC "Find GNU GCC Toolchain"

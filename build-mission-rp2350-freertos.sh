@@ -25,6 +25,11 @@ export RISCV_GCC_PATH=/opt/riscv-gnu-toolchain-15.1.0-2025.12.27-rp2350
 
 OUTDIR=build_${MISSIONCONFIG}_${SIMULATION} # defaults to 'build'
 
+# Where the successful build copies core-cpu1.elf to (created if needed).
+# Default: the top of the build folder. Change it to e.g. ${HOME}/Downloads if you
+# flash from another folder.
+ELF_COPY_DIR=${ROOT_DIR:-$(dirname $(realpath ${BASH_SOURCE[0]}))}/${OUTDIR}
+
 #DESTDIR defaults to ${OUTDIR}
 #INSTALLPREFIX defaults to ${DESTDIR}/exe
 #BUILDTYPE defaults to "debug"
@@ -178,6 +183,33 @@ if [ ! ${rc} -eq 0 ]; then
 fi
 
 echo Continue
+
+BUILT_ELF=${ROOT_DIR}/${OUTDIR}/${SIMULATION}/default_cpu1/cpu1/core-cpu1
+
+if [ ! -s ${BUILT_ELF} ]; then
+    echo "Build reported success but ${BUILT_ELF} is missing or empty"
+
+    if [ ${THIS_BASH_SCRIPT_SOURCED} -eq 0 ]; then
+        exit 1
+    else
+        return 1
+    fi
+fi
+
+mkdir -p ${ELF_COPY_DIR} && cp -f ${BUILT_ELF} ${ELF_COPY_DIR}/core-cpu1.elf
+rc=$?
+
+if [ ! ${rc} -eq 0 ]; then
+    echo "Failed to copy the elf to ${ELF_COPY_DIR}. Exit status ${rc}"
+
+    if [ ${THIS_BASH_SCRIPT_SOURCED} -eq 0 ]; then
+        exit ${rc}
+    else
+        return ${rc}
+    fi
+fi
+
+echo "Image copied to ${ELF_COPY_DIR}/core-cpu1.elf"
 
 if false; then
     make \

@@ -171,7 +171,9 @@ fi
 
 echo Continue
 
-if false; then
+# Install: creates ${OUTDIR}/exe/cpu1/ with core-cpu1 and its cf/ folder (tables).
+# The mission is built with static apps, so there are no app files to install.
+if true; then
     make \
         SIMULATION=${SIMULATION}            \
         O=${ROOT_DIR}/${OUTDIR}             \
@@ -188,6 +190,29 @@ if false; then
             return ${rc}
         fi
     fi
+
+    # The cFE startup script is embedded in the image on the RTOS targets, but on Linux
+    # ES reads it from <cwd>/cf/. Its name must match CFE_PLATFORM_ES_NONVOL_STARTUP_FILE
+    # (cfe_es_internal_cfg_values.h in the mission defs).
+    RUN_DIR=${ROOT_DIR}/${OUTDIR}/exe/cpu1
+    STARTUP_SCR=${ROOT_DIR}/${MISSIONCONFIG}_defs/cpu1_cfe_es_startup.scr
+
+    if [ ! -f ${STARTUP_SCR} ]; then
+        echo "Startup script not found: ${STARTUP_SCR}"
+        if [ ${THIS_BASH_SCRIPT_SOURCED} -eq 0 ]; then
+            exit 1
+        else
+            return 1
+        fi
+    fi
+    cp ${STARTUP_SCR} ${RUN_DIR}/cf/cfestrup.scr
+
+    # A previous run from the wrong directory leaves a stray cf/ next to cpu1/
+    rm -rf ${ROOT_DIR}/${OUTDIR}/exe/cf
+
+    echo ""
+    echo "Ready. Run it from its own directory (needs root for real-time scheduling, see below):"
+    echo "    cd ${RUN_DIR} && sudo ./core-cpu1"
 fi
 
 # fs can crash on setschedparam() inside OS_Posix_TaskAPI_Impl_Init()
