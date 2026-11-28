@@ -66,6 +66,18 @@ if ("${GCCPREFIX}" STREQUAL "")
 endif()
 
 
+# ----------------------------------------------------------------------------
+#   /opt/riscv-gnu-toolchain-15.1.0-2025.12.27-rp2350
+# configured with:
+#   --target=riscv32-unknown-elf --with-newlib --enable-multilib
+#   --with-multilib-generator="rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp-ilp32--"
+#   --with-arch=rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp
+#   --with-abi=ilp32
+#   --with-isa-spec=20191213
+#
+# Full ISA:
+#   rv32ima_zicsr_zifencei_zba_zbb_zbs_zbkb_zca_zcb_zcmp   ABI: ilp32
+# ----------------------------------------------------------------------------
 set(RISCV_GCC_PATH $ENV{RISCV_GCC_PATH})
 if ("${RISCV_GCC_PATH}" STREQUAL "")
     find_program(CMAKE_C_COMPILER
